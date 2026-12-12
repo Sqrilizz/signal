@@ -1,4 +1,4 @@
-# SIGNAL / WRAPPED1
+# SIGNAL / WRAPPED
 
 Open-source TikTok Wrapped. Users upload their TikTok data export, the browser unpacks it locally and builds a personal, shareable report.
 
