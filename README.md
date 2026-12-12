@@ -4,11 +4,6 @@ Open-source TikTok Wrapped. Users upload their TikTok data export, the browser u
 
 No backend. No database. No file upload. The ZIP never leaves the browser.
 
-Two visual directions are included and switchable from the floating theme control:
-
-- **Mistral** — dark grid, centered hero, orange geometry, pixel icons, full-bleed data rows.
-- **Scrapbook** — warm paper, tape, stickers, handwritten notes, ticket-style data pages.
-
 ## What it does
 
 - Accepts a TikTok ZIP or JSON export.
@@ -21,7 +16,6 @@ Two visual directions are included and switchable from the floating theme contro
 - Exports a PNG card and creates a short share link with compressed summary stats.
 - Offers an optional "Load titles" action for the top-3 repeated videos. It sends only those public video IDs to `tikwm.com`; the export and stats stay local.
 - Ships with Russian, English and Estonian UI.
-- Ships with two switchable visual themes: **Mistral** (dark grid, orange geometry, pixel icons) and **Scrapbook** (paper, tape, stickers, handwritten notes).
 
 ## Run locally
 
@@ -49,10 +43,7 @@ If you keep the site in a subfolder instead, change the workflow `path:` to that
 ## Files
 
 - `index.html` — landing, report shell and shared view.
-- `styles.css` — base layout and shared components.
-- `theme-mistral.css` — default Mistral theme.
-- `theme-scrapbook.css` — scrapbook theme.
-- `theme.js` — theme switch and persistence.
+- `styles.css` — full design system.
 - `app.js` — upload flow, report renderer, charts, i18n, sharing.
 - `aggregate.js` — pure data aggregation, runs inside the worker.
 - `worker.js` — unzip and parse pipeline.
