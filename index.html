@@ -23,8 +23,9 @@
 <link rel="canonical" href="https://sqrilizz.github.io/signal/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Onest:wght@300;400;500;600;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Golos+Text:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Literata:opsz,wght@7..72,300;400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link id="themeStyles" rel="stylesheet" href="theme-mistral.css">
 </head>
 <body>
 <a class="skip-link" href="#uploadTitle" data-i18n="nav.how">Как это работает</a>
@@ -51,8 +52,19 @@
 
 <main id="landingView">
   <section class="hero">
+    <div class="mistral-decor" aria-hidden="true">
+      <span class="decor-bar decor-bar-a"></span>
+      <span class="decor-bar decor-bar-b"></span>
+      <span class="decor-bar decor-bar-c"></span>
+      <span class="decor-diamond"></span>
+      <span class="decor-dot"></span>
+      <svg class="pixel-icon pixel-star" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="2" fill="#ffb000"/><rect x="2" y="2" width="4" height="1" fill="#ffb000"/><rect x="0" y="3" width="8" height="1" fill="#ffb000"/><rect x="1" y="4" width="6" height="1" fill="#ffb000"/><rect x="2" y="5" width="2" height="1" fill="#ffb000"/><rect x="4" y="5" width="2" height="1" fill="#ffb000"/></svg>
+      <svg class="pixel-icon pixel-flag" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="8" fill="#f2efe8"/><rect x="2" y="1" width="5" height="2" fill="#ff6b00"/><rect x="2" y="3" width="3" height="2" fill="#ff3d00"/></svg>
+      <svg class="pixel-icon pixel-cursor" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="1" y="1" width="1" height="6" fill="#f2efe8"/><rect x="2" y="2" width="1" height="5" fill="#f2efe8"/><rect x="3" y="3" width="1" height="4" fill="#f2efe8"/><rect x="4" y="4" width="1" height="3" fill="#f2efe8"/><rect x="5" y="5" width="1" height="2" fill="#f2efe8"/><rect x="6" y="6" width="1" height="1" fill="#f2efe8"/></svg>
+    </div>
     <div class="hero-grid">
       <div class="hero-copy">
+        <p class="issue-line">VOL. 01 / PERSONAL DATA REPORT / 2026</p>
         <p class="kicker" data-i18n="landing.kicker">OPEN SOURCE / CLIENT-SIDE</p>
         <h1 class="hero-title">
           <span data-i18n="landing.hero.title1">ТВОЙ TIKTOK</span>
@@ -76,6 +88,9 @@
         <p class="fine" data-i18n="landing.upload.note">Нужна выгрузка с историей просмотров. JSON тоже подойдёт.</p>
       </div>
     </div>
+    <div class="logo-strip" aria-hidden="true">
+      <span>TIKTOK EXPORT</span><span>ZIP / JSON</span><span>WEB WORKER</span><span>NO SERVER</span><span>OPEN SOURCE</span><span>MIT</span>
+    </div>
   </section>
 
   <div class="marquee" aria-hidden="true">
@@ -84,9 +99,27 @@
     </div>
   </div>
 
+  <section class="section manifesto" id="manifesto">
+    <div class="manifesto-grid">
+      <div>
+        <p class="kicker">01 / MANIFESTO</p>
+        <blockquote class="manifesto-quote" data-i18n="landing.manifesto.quote">TikTok считает показы. Мы показываем, что они значат.</blockquote>
+        <p class="section-lead" data-i18n="landing.manifesto.text">Не ещё один экран со статистикой. Год, собранный в один читаемый отчёт.</p>
+      </div>
+      <nav class="contents" aria-label="Contents">
+        <p class="data-label" data-i18n="landing.contents.title">Содержание</p>
+        <a href="#how"><span>02</span><span data-i18n="nav.how">Как это работает</span></a>
+        <a href="#features"><span>03</span><span data-i18n="nav.features">Что внутри</span></a>
+        <a href="#privacy"><span>04</span><span data-i18n="nav.privacy">Приватность</span></a>
+        <a href="#faq"><span>05</span><span data-i18n="nav.faq">FAQ</span></a>
+        <a href="#star"><span>06</span><span data-i18n="landing.star.cta">Поставить звезду</span></a>
+      </nav>
+    </div>
+  </section>
+
   <section class="section" id="how">
     <div class="section-head">
-      <p class="kicker">01 / FLOW</p>
+      <p class="kicker">02 / FLOW</p>
       <h2 class="section-title" data-i18n="landing.how.title">Три шага</h2>
     </div>
     <div class="steps">
@@ -110,7 +143,7 @@
 
   <section class="section" id="features">
     <div class="section-head">
-      <p class="kicker">02 / FEATURES</p>
+      <p class="kicker">03 / FEATURES</p>
       <h2 class="section-title" data-i18n="landing.features.title">Что внутри</h2>
     </div>
     <div class="feature-grid">
@@ -151,7 +184,7 @@
   <section class="section privacy-section" id="privacy">
     <div class="privacy-grid">
       <div>
-        <p class="kicker">03 / PRIVACY</p>
+        <p class="kicker">04 / PRIVACY</p>
         <h2 class="section-title" data-i18n="landing.privacy.title">Файл не покидает браузер</h2>
         <p class="section-lead" data-i18n="landing.privacy.text">ZIP распаковывается и считается в Web Worker на твоём устройстве. Мы не видим ни файл, ни статистику.</p>
       </div>
@@ -166,7 +199,7 @@
 
   <section class="section" id="faq">
     <div class="section-head">
-      <p class="kicker">04 / FAQ</p>
+      <p class="kicker">05 / FAQ</p>
       <h2 class="section-title" data-i18n="landing.faq.title">Частые вопросы</h2>
     </div>
     <div class="faq">
@@ -192,7 +225,7 @@
   <section class="section star-section" id="star">
     <div class="star-grid">
       <div>
-        <p class="kicker">05 / OPEN SOURCE</p>
+        <p class="kicker">06 / OPEN SOURCE</p>
         <h2 class="section-title" data-i18n="landing.star.title">Понравилось? Поставь звезду.</h2>
         <p class="section-lead" data-i18n="landing.star.text">Star на GitHub помогает проекту и мотивирует добавлять новые фичи.</p>
       </div>
@@ -214,6 +247,7 @@
     </div>
     <div class="footer-bottom">
       <p data-i18n="landing.footer.tagline">Open-source TikTok Wrapped. Сделано для GitHub Pages.</p>
+      <p class="colophon">SIGNAL / VOL. 01 / 2026 / PRINTED IN BROWSER</p>
       <div class="footer-links">
         <a href="https://github.com/Sqrilizz/signal" target="_blank" rel="noreferrer" data-config-github data-i18n="landing.footer.github">Открыть на GitHub</a>
         <a href="https://github.com/Sqrilizz/signal" target="_blank" rel="noreferrer" data-config-star data-i18n="landing.star.cta">Поставить звезду</a>
@@ -261,6 +295,11 @@
   </div>
 </section>
 
+<div class="theme-switch" id="themeSwitch" role="group" aria-label="Theme">
+  <button type="button" data-theme="mistral">Mistral</button>
+  <button type="button" data-theme="scrapbook">Scrapbook</button>
+</div>
+
 <div id="processing" class="processing" hidden>
   <div class="processing-card">
     <div class="processing-head">
@@ -291,6 +330,7 @@
 <noscript><p class="noscript">Для работы нужен JavaScript.</p></noscript>
 
 <script src="config.js"></script>
+<script src="theme.js"></script>
 <script src="vendor/fflate.js"></script>
 <script src="locales.js"></script>
 <script src="app.js"></script>

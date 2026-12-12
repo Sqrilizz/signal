@@ -4,50 +4,45 @@
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Onest:wght@300;400;500;600;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 * { box-sizing: border-box; }
-html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; background: #080807; color: #f3f0e7; }
-body { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 56px 64px 48px; font-family: "Onest", sans-serif; }
-.grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(243,240,231,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(243,240,231,.045) 1px, transparent 1px); background-size: 60px 60px; }
-.noise { position: absolute; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E"); opacity: .05; mix-blend-mode: screen; }
-.topline { width: 1072px; height: 8px; background: #d9ff43; }
-.kicker { margin-top: 44px; color: #9c988e; font-family: "IBM Plex Mono", monospace; font-size: 18px; letter-spacing: .14em; }
-h1 { margin: 22px 0 0; font-family: "Unbounded", sans-serif; font-size: 150px; font-weight: 800; letter-spacing: -.065em; line-height: .8; }
-.outline { display: block; margin-top: 16px; color: transparent; font-size: 92px; line-height: .9; -webkit-text-stroke: 2px #d9ff43; }
-p { max-width: 700px; margin: 24px 0 0; color: #9c988e; font-size: 25px; font-weight: 300; line-height: 1.35; }
-.dots { position: absolute; top: 168px; right: 66px; display: grid; grid-template-columns: repeat(10, 18px); gap: 10px; }
-.dot { width: 18px; height: 18px; background: #1d1d19; }
-.dot.on { background: #d9ff43; }
-.dot.red { background: #7a2a22; }
-.bottom { display: flex; align-items: flex-end; justify-content: space-between; }
-.tags { display: flex; gap: 22px; color: #807c72; font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .08em; }
-.tags span { display: inline-flex; align-items: center; gap: 8px; }
-.tags span::before { width: 6px; height: 6px; background: #d9ff43; content: ""; }
-.url { color: #807c72; font-family: "IBM Plex Mono", monospace; font-size: 14px; letter-spacing: .04em; }
+html, body { width: 1200px; height: 630px; margin: 0; overflow: hidden; background: #1a1a1a; color: #f2efe8; }
+body { position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 34px 48px 32px; font-family: "Golos Text", sans-serif; }
+.grid { position: absolute; inset: 0; background-image: linear-gradient(90deg, rgba(255,255,255,.065) 1px, transparent 1px), linear-gradient(180deg, rgba(255,255,255,.065) 1px, transparent 1px); background-size: 200px 315px; }
+.kicker { position: relative; z-index: 2; color: #a3a3a3; font-family: "IBM Plex Mono", monospace; font-size: 15px; letter-spacing: .12em; }
+.center { position: relative; z-index: 2; text-align: center; }
+h1 { margin: 0; font-size: 104px; font-weight: 500; letter-spacing: -.06em; line-height: .9; }
+h1 span { display: block; margin-top: 18px; font-size: .72em; }
+.flag { display: inline-block; width: .3em; height: .3em; margin-left: .1em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Crect x='1' y='0' width='1' height='8' fill='%23f2efe8'/%3E%3Crect x='2' y='1' width='5' height='2' fill='%23ff6b00'/%3E%3Crect x='2' y='3' width='3' height='2' fill='%23ff3d00'/%3E%3C/svg%3E") center / contain no-repeat; image-rendering: pixelated; }
+p { max-width: 640px; margin: 24px auto 0; color: #a3a3a3; font-size: 20px; font-weight: 300; line-height: 1.45; }
+.bar { position: absolute; z-index: 1; bottom: 18%; width: 56px; background: #ff6b00; }
+.bar-a { left: 3%; height: 190px; }
+.bar-b { left: 8.5%; height: 88px; background: #ffb000; }
+.bar-c { right: 4%; height: 230px; }
+.diamond { position: absolute; z-index: 1; top: 18%; right: 8%; width: 74px; height: 74px; background: #ff3d00; transform: rotate(45deg); }
+.pixel { position: absolute; z-index: 1; width: 34px; height: 34px; image-rendering: pixelated; }
+.pixel-star { top: 32%; left: 7%; }
+.pixel-flag { top: 38%; right: 16%; }
+.logo { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid rgba(255,255,255,.12); border-left: 1px solid rgba(255,255,255,.12); }
+.logo span { padding: 16px 12px; border-right: 1px solid rgba(255,255,255,.12); border-bottom: 1px solid rgba(255,255,255,.12); color: #a3a3a3; font-family: "IBM Plex Mono", monospace; font-size: 12px; letter-spacing: .06em; text-align: center; }
+.url { position: absolute; right: 48px; bottom: 8px; color: #6f6f6f; font-family: "IBM Plex Mono", monospace; font-size: 11px; }
 </style>
 </head>
 <body>
 <div class="grid"></div>
-<div class="noise"></div>
-<div class="topline"></div>
-<div>
-  <div class="kicker">TIKTOK WRAPPED / OPEN SOURCE</div>
-  <h1>SIGNAL<span class="outline">WRAPPED</span></h1>
-  <p>Upload your TikTok ZIP. Get your year in numbers. The file never leaves your browser.</p>
+<div class="kicker">VOL. 01 / PERSONAL DATA REPORT</div>
+<div class="center">
+  <h1>YOUR TIKTOK<span>IN NUMBERS <i class="flag"></i></span></h1>
+  <p>Upload your TikTok ZIP. Get your year in numbers. No server, no upload, no account.</p>
 </div>
-<div class="dots">
-  <i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i>
-  <i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i>
-  <i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i>
-  <i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i>
-  <i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i>
-  <i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i><i class="dot"></i><i class="dot on"></i>
-  <i class="dot red"></i><i class="dot red"></i><i class="dot red"></i><i class="dot red"></i><i class="dot red"></i><i class="dot red"></i><i class="dot red"></i><i class="dot red"></i><i class="dot red"></i><i class="dot red"></i>
-</div>
-<div class="bottom">
-  <div class="tags"><span>CLIENT-SIDE</span><span>NO UPLOAD</span><span>RU / EN / ET</span></div>
-  <div class="url">github.com/Sqrilizz/signal</div>
-</div>
+<div class="logo"><span>TIKTOK EXPORT</span><span>ZIP / JSON</span><span>WEB WORKER</span><span>OPEN SOURCE</span></div>
+<div class="bar bar-a"></div>
+<div class="bar bar-b"></div>
+<div class="bar bar-c"></div>
+<div class="diamond"></div>
+<svg class="pixel pixel-star" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="2" fill="#ffb000"/><rect x="2" y="2" width="4" height="1" fill="#ffb000"/><rect x="0" y="3" width="8" height="1" fill="#ffb000"/><rect x="1" y="4" width="6" height="1" fill="#ffb000"/><rect x="2" y="5" width="2" height="1" fill="#ffb000"/><rect x="4" y="5" width="2" height="1" fill="#ffb000"/></svg>
+<svg class="pixel pixel-flag" viewBox="0 0 8 8" shape-rendering="crispEdges"><rect x="1" y="0" width="1" height="8" fill="#f2efe8"/><rect x="2" y="1" width="5" height="2" fill="#ff6b00"/><rect x="2" y="3" width="3" height="2" fill="#ff3d00"/></svg>
+<div class="url">github.com/Sqrilizz/signal</div>
 </body>
 </html>

@@ -371,20 +371,20 @@
     const slides = [];
     slides.push({ label: T("report.kicker"), className: "cover", body: coverBody(report) });
     if (report.quality.hasWatch) {
-      slides.push({ label: T("report.scale.title"), body: scaleBody(report) });
+      slides.push({ label: T("report.scale.title"), className: "slide-scale", body: scaleBody(report) });
       slides.push({ label: T("report.months.title"), body: monthsBody(report) });
       slides.push({ label: T("report.days.title"), body: daysBody(report) });
       slides.push({ label: T("report.hours.title"), body: hoursBody(report) });
       if (report.watchTime.intervals > 0) slides.push({ label: T("report.time.title"), body: timeBody(report) });
     }
     if (report.watch.repeats > 0 && report.watch.topRepeats.length) {
-      slides.push({ label: T("report.repeats.title"), body: repeatsBody(report) });
+      slides.push({ label: T("report.repeats.title"), className: "slide-repeats", body: repeatsBody(report) });
     }
     if (report.shares.total || report.reposts.total || report.messages.total) {
       slides.push({ label: T("report.social.title"), body: socialBody(report) });
     }
     if (report.searches.total) {
-      slides.push({ label: T("report.search.title"), body: searchBody(report) });
+      slides.push({ label: T("report.search.title"), className: "slide-search", body: searchBody(report) });
     }
     if (report.comments.total) {
       slides.push({ label: T("report.comments.title"), body: commentsBody(report) });
@@ -397,7 +397,10 @@
     }
     slides.push({ label: T("report.final.title"), body: finalBody(report) });
     return slides.map((slide, index) => {
-      return `<section class="slide ${slide.className || ""}" id="rep-${index}" data-label="${esc(slide.label)}"><span class="slide-index">${pad(index)}</span>${slide.body}</section>`;
+      const foot = slide.className === "cover"
+        ? ""
+        : `<div class="slide-foot"><span>SIGNAL / ${esc(report.period.year)}</span><span>SOURCE: TIKTOK EXPORT</span><span>${pad(index)} / ${pad(slides.length - 1)}</span></div>`;
+      return `<section class="slide ${slide.className || ""}" id="rep-${index}" data-label="${esc(slide.label)}"><span class="slide-index">${pad(index)}</span>${slide.body}${foot}</section>`;
     }).join("");
   }
 
@@ -434,15 +437,13 @@
 
   function scaleBody(report) {
     const watch = report.watch;
-    return `<div class="slide-inner">
-      <p class="kicker">${T("report.scale.kicker")}</p>
-      <div class="grid-12 top-gap">
-        <div class="col-7">
-          <h2 class="display h2 reveal"><span data-count="${watch.total}">${formatNumber(watch.total)}</span><br><span class="muted">${T("report.scale.title")}</span></h2>
-          <p class="lead reveal" style="--d:.1s">${T("report.scale.unique")}: <strong>${formatNumber(watch.unique)}</strong>. ${T("report.scale.repeats")}: <strong>${formatNumber(watch.repeats)}</strong>.</p>
-        </div>
-        <div class="col-5">
-          <div class="stat-stack">
+    return `<div class="slide-inner scale-layout">
+      <div class="scale-head"><p class="kicker">${T("report.scale.kicker")}</p><span class="scale-fig">FIG. 01 / SCALE</span></div>
+      <div class="scale-main">
+        <div class="scale-number reveal"><span data-count="${watch.total}">${formatNumber(watch.total)}</span><small>${T("report.scale.title")}</small></div>
+        <div class="scale-copy reveal" style="--d:.08s">
+          <p class="lead">${T("report.scale.unique")}: <strong>${formatNumber(watch.unique)}</strong>. ${T("report.scale.repeats")}: <strong>${formatNumber(watch.repeats)}</strong>.</p>
+          <div class="scale-stats">
             ${statRow(T("report.scale.perDay"), watch.perDay)}
             ${statRow(T("report.scale.maxDay"), watch.maxDay.count, dateShort(watch.maxDay.date))}
             ${statRow(T("report.scale.minDay"), watch.minDay.count, dateShort(watch.minDay.date))}
@@ -450,7 +451,7 @@
           </div>
         </div>
       </div>
-      <div class="dot-wrap reveal" style="--d:.18s">
+      <div class="dot-wrap reveal" style="--d:.16s">
         <div class="dot-grid" id="rep-dot-grid" aria-hidden="true"></div>
         <p class="fine">${T("report.scale.note", { share: watch.sameSecondShare })}</p>
       </div>
@@ -553,11 +554,22 @@
       ? `<div class="repeat-actions reveal" style="--d:.2s"><button class="btn" type="button" id="rep-enrich">${T("report.repeats.enrich")}</button><span class="fine">${T("report.repeats.enrichNote")}</span></div>`
       : "";
     const title = top.title ? `<p class="repeat-title">${esc(top.title)}</p>` : !top.author ? `<p class="repeat-note">${T("report.repeats.noTitle")}</p>` : "";
-    return `<div class="slide-inner">
+    return `<div class="slide-inner repeat-layout">
       <p class="kicker">${T("report.repeats.kicker")}</p>
-      <h2 class="display h2 reveal"><span data-count="${top.count}">${formatNumber(top.count)}</span> × ${name}.</h2>
-      ${title}
-      <p class="lead reveal" style="--d:.1s">${T("report.repeats.note")} <a class="rank-link" href="${esc(top.url)}" target="_blank" rel="noreferrer">${T("report.repeats.open")}</a></p>
+      <div class="ticket reveal">
+        <div class="ticket-main">
+          <span class="ticket-label">${T("report.repeats.title")}</span>
+          <div class="ticket-number"><span data-count="${top.count}">${formatNumber(top.count)}</span><span class="ticket-x">×</span></div>
+          <div class="ticket-name">${name}</div>
+          ${title}
+        </div>
+        <div class="ticket-side">
+          <span class="ticket-meta">TOP REPEAT / ${esc(report.period.year)}</span>
+          <span class="ticket-meta">ID ${esc(top.id)}</span>
+          <a class="rank-link" href="${esc(top.url)}" target="_blank" rel="noreferrer">${T("report.repeats.open")}</a>
+          <span class="ticket-meta">${T("report.repeats.note")}</span>
+        </div>
+      </div>
       <div class="rank-list" id="rep-repeat-list"></div>
       ${enrich}
     </div>`;
@@ -585,13 +597,17 @@
 
   function searchBody(report) {
     const longest = report.searches.longest || "";
-    const ticker = longest ? `${esc(longest.slice(0, 220))}${longest.length > 220 ? " …" : ""}` : "";
-    return `<div class="slide-inner">
-      <p class="kicker">${T("report.search.kicker")}</p>
-      <h2 class="display h2 reveal"><span data-count="${report.searches.total}">${formatNumber(report.searches.total)}</span> ${T("report.search.countLabel")}</h2>
-      <div class="search-list" id="rep-search-list"></div>
-      ${ticker ? `<div class="ticker" aria-hidden="true"><div class="ticker-track" id="rep-ticker"><span>${ticker}</span><span>${ticker}</span></div></div>` : ""}
-      <p class="fine">${T("report.search.longest")} — ${formatNumber(longest.length)} ${T("report.search.chars")}.</p>
+    const ticker = longest ? `${esc(longest.slice(0, 180))}${longest.length > 180 ? " …" : ""}` : "";
+    return `<div class="slide-inner search-layout">
+      <div class="search-aside">
+        <p class="kicker">${T("report.search.kicker")}</p>
+        <h2 class="display h2 reveal"><span data-count="${report.searches.total}">${formatNumber(report.searches.total)}</span><br><span class="muted">${T("report.search.countLabel")}</span></h2>
+        <p class="fine">${T("report.search.longest")} — ${formatNumber(longest.length)} ${T("report.search.chars")}.</p>
+      </div>
+      <div class="search-main">
+        <div class="search-list" id="rep-search-list"></div>
+        ${ticker ? `<div class="ticker" aria-hidden="true"><div class="ticker-track" id="rep-ticker"><span>${ticker}</span><span>${ticker}</span></div></div>` : ""}
+      </div>
     </div>`;
   }
 
@@ -803,7 +819,7 @@
     const center = 210;
     const inner = 94;
     const fragment = document.createDocumentFragment();
-    fragment.append(svgNode("circle", { cx: center, cy: center, r: inner, fill: "none", stroke: "rgba(243,240,231,0.12)", "stroke-width": 1 }));
+    fragment.append(svgNode("circle", { cx: center, cy: center, r: inner, fill: "none", stroke: "var(--chart-line, rgba(21,19,15,0.22))", "stroke-width": 1 }));
     values.forEach((count, hour) => {
       const angle = (hour / 24) * Math.PI * 2 - Math.PI / 2;
       const length = 10 + (count / max) * 82;
@@ -812,7 +828,7 @@
         y1: (center + Math.sin(angle) * inner).toFixed(2),
         x2: (center + Math.cos(angle) * (inner + length)).toFixed(2),
         y2: (center + Math.sin(angle) * (inner + length)).toFixed(2),
-        stroke: count === max ? "#d9ff43" : "rgba(243,240,231,0.24)",
+        stroke: count === max ? "var(--chart-peak, #d93a2b)" : "var(--chart-line, rgba(21,19,15,0.22))",
         "stroke-width": count === max ? 9 : 5
       });
       fragment.append(line);
@@ -823,7 +839,7 @@
       const label = svgNode("text", {
         x: (center + Math.cos(angle) * radius).toFixed(2),
         y: (center + Math.sin(angle) * radius).toFixed(2),
-        fill: "#807c72",
+        fill: "var(--chart-muted, #6e665a)",
         "font-size": 10,
         "font-family": "IBM Plex Mono, monospace",
         "text-anchor": "middle",
@@ -1171,9 +1187,9 @@
     canvas.height = 1350;
     const context = canvas.getContext("2d");
     if (!context) throw new Error("Canvas 2D is unavailable");
-    context.fillStyle = "#080807";
+    context.fillStyle = "#f1ebdd";
     context.fillRect(0, 0, canvas.width, canvas.height);
-    context.strokeStyle = "rgba(243,240,231,0.08)";
+    context.strokeStyle = "rgba(21,19,15,0.08)";
     context.lineWidth = 1;
     for (let x = 90; x < 1080; x += 90) {
       context.beginPath();
@@ -1187,15 +1203,15 @@
       context.lineTo(1080, y);
       context.stroke();
     }
-    context.fillStyle = "#d9ff43";
+    context.fillStyle = "#d93a2b";
     context.fillRect(80, 80, 920, 10);
-    context.fillStyle = "#f3f0e7";
-    context.font = "800 118px Unbounded, sans-serif";
+    context.fillStyle = "#15130f";
+    context.font = "800 118px \"Golos Text\", sans-serif";
     context.fillText("SIGNAL", 76, 292);
-    context.strokeStyle = "#d9ff43";
+    context.strokeStyle = "#d93a2b";
     context.lineWidth = 3;
     context.strokeText(report.period.year, 76, 430);
-    context.fillStyle = "#807c72";
+    context.fillStyle = "#6e665a";
     context.font = "500 23px \"IBM Plex Mono\", monospace";
     context.fillText("PERSONAL DATA REPORT", 80, 490);
     const profileLine = `${report.profile.name}${report.profile.handle ? ` / @${report.profile.handle}` : ""}`;
@@ -1215,22 +1231,22 @@
         ];
     stats.forEach((stat, index) => {
       const top = 620 + index * 160;
-      context.strokeStyle = "rgba(243,240,231,0.16)";
+      context.strokeStyle = "rgba(21,19,15,0.16)";
       context.lineWidth = 1;
       context.beginPath();
       context.moveTo(80, top - 58);
       context.lineTo(1000, top - 58);
       context.stroke();
-      context.fillStyle = index === 1 ? "#d9ff43" : "#f3f0e7";
-      context.font = "800 78px Unbounded, sans-serif";
+      context.fillStyle = index === 1 ? "#d93a2b" : "#15130f";
+      context.font = "800 78px \"Golos Text\", sans-serif";
       context.fillText(formatNumber(stat[0]), 80, top);
-      context.fillStyle = "#807c72";
+      context.fillStyle = "#6e665a";
       context.font = "500 22px \"IBM Plex Mono\", monospace";
       context.fillText(stat[1], 80, top + 34);
     });
-    context.fillStyle = "#ff4b3a";
+    context.fillStyle = "#d93a2b";
     context.fillRect(80, 1260, 64, 4);
-    context.fillStyle = "#807c72";
+    context.fillStyle = "#6e665a";
     context.font = "500 19px \"IBM Plex Mono\", monospace";
     context.fillText(`${dateShort(report.period.start)} — ${dateShort(report.period.end)}`, 164, 1268);
     context.fillText(T("report.cover.made").toUpperCase(), 760, 1268);
