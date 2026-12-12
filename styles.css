@@ -2647,6 +2647,20 @@ dialog::backdrop {
   }
 }
 
+.repeat-id {
+  font-size: 0.52em;
+  letter-spacing: -0.02em;
+}
+
+.repeat-note {
+  max-width: 64ch;
+  margin: 0.8rem 0 0;
+  color: var(--dim);
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1.6;
+}
+
 .repeat-title {
   max-width: 60ch;
   margin: 0.6rem 0 0;

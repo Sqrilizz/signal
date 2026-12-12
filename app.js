@@ -547,15 +547,15 @@
 
   function repeatsBody(report) {
     const top = report.watch.topRepeats[0];
-    const name = top.author ? `@${esc(top.author)}` : `#${esc(top.id.slice(-6))}`;
+    const name = top.author ? `<span class="red">@${esc(top.author)}</span>` : `<span class="red repeat-id">#${esc(top.id.slice(-6))}</span>`;
     const needsEnrich = report.watch.topRepeats.slice(0, 3).some((item) => !item.author && !item.title);
     const enrich = needsEnrich
       ? `<div class="repeat-actions reveal" style="--d:.2s"><button class="btn" type="button" id="rep-enrich">${T("report.repeats.enrich")}</button><span class="fine">${T("report.repeats.enrichNote")}</span></div>`
       : "";
-    const title = top.title ? `<p class="repeat-title">${esc(top.title)}</p>` : "";
+    const title = top.title ? `<p class="repeat-title">${esc(top.title)}</p>` : !top.author ? `<p class="repeat-note">${T("report.repeats.noTitle")}</p>` : "";
     return `<div class="slide-inner">
       <p class="kicker">${T("report.repeats.kicker")}</p>
-      <h2 class="display h2 reveal"><span data-count="${top.count}">${formatNumber(top.count)}</span> × <span class="red">${name}</span>.</h2>
+      <h2 class="display h2 reveal"><span data-count="${top.count}">${formatNumber(top.count)}</span> × ${name}.</h2>
       ${title}
       <p class="lead reveal" style="--d:.1s">${T("report.repeats.note")} <a class="rank-link" href="${esc(top.url)}" target="_blank" rel="noreferrer">${T("report.repeats.open")}</a></p>
       <div class="rank-list" id="rep-repeat-list"></div>
