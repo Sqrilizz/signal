@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080807">
+<title data-i18n="meta.title">SIGNAL — TikTok Wrapped без сервера</title>
+<meta name="description" data-i18n-attr="content:meta.description" content="Загрузи ZIP из TikTok и получи персональный Wrapped. Всё считается в браузере.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="SIGNAL — TikTok Wrapped">
+<meta property="og:description" content="Upload your TikTok ZIP and get a personal Wrapped. Everything runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sqrilizz.github.io/signal/">
+<meta property="og:site_name" content="SIGNAL">
+<meta property="og:image" content="https://sqrilizz.github.io/signal/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SIGNAL — TikTok Wrapped, open source, client-side">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SIGNAL — TikTok Wrapped">
+<meta name="twitter:description" content="Upload your TikTok ZIP and get a personal Wrapped. Everything runs in your browser.">
+<meta name="twitter:image" content="https://sqrilizz.github.io/signal/og.png">
+<link rel="canonical" href="https://sqrilizz.github.io/signal/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Onest:wght@300;400;500;600;700&family=Unbounded:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#uploadTitle" data-i18n="nav.how">Как это работает</a>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#">SIGNAL<span>/WRAPPED</span></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#how" data-i18n="nav.how">Как это работает</a>
+    <a href="#features" data-i18n="nav.features">Что внутри</a>
+    <a href="#privacy" data-i18n="nav.privacy">Приватность</a>
+    <a href="#faq" data-i18n="nav.faq">FAQ</a>
+  </nav>
+  <div class="header-actions">
+    <select class="lang-select" aria-label="Language">
+      <option value="ru">RU</option>
+      <option value="en">EN</option>
+      <option value="et">ET</option>
+    </select>
+    <a class="btn btn-ghost" href="https://github.com/Sqrilizz" target="_blank" rel="noreferrer" data-config-github>
+      <span data-i18n="nav.github">GitHub</span>
+    </a>
+  </div>
+</header>
+
+<main id="landingView">
+  <section class="hero">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="kicker" data-i18n="landing.kicker">OPEN SOURCE / CLIENT-SIDE</p>
+        <h1 class="hero-title">
+          <span data-i18n="landing.hero.title1">ТВОЙ TIKTOK</span>
+          <span class="outline" data-i18n="landing.hero.title2">В ЦИФРАХ</span>
+        </h1>
+        <p class="hero-sub" data-i18n="landing.hero.sub">Загрузи ZIP из TikTok — получи красивый Wrapped. Файл не уходит на сервер: всё считается в браузере.</p>
+        <div class="trust-row">
+          <span class="trust-chip"><i></i><span data-i18n="landing.trust.local">Файл остаётся в браузере</span></span>
+          <span class="trust-chip"><i></i><span data-i18n="landing.trust.open">Открытый исходный код</span></span>
+          <span class="trust-chip"><i></i><span data-i18n="landing.trust.free">Без регистрации</span></span>
+        </div>
+      </div>
+      <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-labelledby="uploadTitle">
+        <input type="file" id="fileInput" accept=".zip,.json,application/zip,application/json" hidden>
+        <div class="dropzone-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48"><path d="M24 32V10M14 20l10-10 10 10M8 32v6h32v-6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        </div>
+        <h2 id="uploadTitle" data-i18n="landing.upload.title">Перетащи сюда ZIP</h2>
+        <p class="dropzone-sub" data-i18n="landing.upload.sub">или нажми, чтобы выбрать файл</p>
+        <span class="btn btn-primary" data-i18n="landing.upload.button">Выбрать ZIP</span>
+        <p class="fine" data-i18n="landing.upload.note">Нужна выгрузка с историей просмотров. JSON тоже подойдёт.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>NO SERVER</span><span>NO UPLOAD</span><span>OPEN SOURCE</span><span>CLIENT-SIDE</span><span>NO SERVER</span><span>NO UPLOAD</span><span>OPEN SOURCE</span><span>CLIENT-SIDE</span>
+    </div>
+  </div>
+
+  <section class="section" id="how">
+    <div class="section-head">
+      <p class="kicker">01 / FLOW</p>
+      <h2 class="section-title" data-i18n="landing.how.title">Три шага</h2>
+    </div>
+    <div class="steps">
+      <article class="step">
+        <span class="step-num">01</span>
+        <h3 data-i18n="landing.how.step1.title">Скачай данные</h3>
+        <p data-i18n="landing.how.step1.text">TikTok → Настройки → Аккаунт → Скачать данные. Выбери JSON.</p>
+      </article>
+      <article class="step">
+        <span class="step-num">02</span>
+        <h3 data-i18n="landing.how.step2.title">Загрузи ZIP</h3>
+        <p data-i18n="landing.how.step2.text">Перетащи архив сюда. Мы распакуем и посчитаем всё локально.</p>
+      </article>
+      <article class="step">
+        <span class="step-num">03</span>
+        <h3 data-i18n="landing.how.step3.title">Смотри и делись</h3>
+        <p data-i18n="landing.how.step3.text">Листай Wrapped, скачай PNG или отправь ссылку.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-head">
+      <p class="kicker">02 / FEATURES</p>
+      <h2 class="section-title" data-i18n="landing.features.title">Что внутри</h2>
+    </div>
+    <div class="feature-grid">
+      <article class="feature feature-wide">
+        <span class="feature-mark">A</span>
+        <h3 data-i18n="landing.features.watch.title">Почти миллион событий</h3>
+        <p data-i18n="landing.features.watch.text">Записи, уникальные видео, повторы, календарь и час пика.</p>
+        <div class="feature-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </article>
+      <article class="feature">
+        <span class="feature-mark">B</span>
+        <h3 data-i18n="landing.features.hours.title">Оценка часов</h3>
+        <p data-i18n="landing.features.hours.text">Считаем по интервалам между просмотрами и показываем диапазон.</p>
+      </article>
+      <article class="feature">
+        <span class="feature-mark">C</span>
+        <h3 data-i18n="landing.features.social.title">Соцслед</h3>
+        <p data-i18n="landing.features.social.text">Шеры, репосты, лички, поиски и комментарии.</p>
+      </article>
+      <article class="feature">
+        <span class="feature-mark">D</span>
+        <h3 data-i18n="landing.features.share.title">PNG и ссылка</h3>
+        <p data-i18n="landing.features.share.text">Красивая карточка для сторис и короткая ссылка на итоги.</p>
+      </article>
+      <article class="feature feature-dark">
+        <span class="feature-mark">E</span>
+        <h3 data-i18n="landing.features.private.title">Приватность</h3>
+        <p data-i18n="landing.features.private.text">Без сервера, без аккаунта, без загрузки файла куда-либо.</p>
+      </article>
+      <article class="feature">
+        <span class="feature-mark">F</span>
+        <h3 data-i18n="landing.features.lang.title">Языки</h3>
+        <p data-i18n="landing.features.lang.text">Русский, English, Eesti. Легко добавить новый.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section privacy-section" id="privacy">
+    <div class="privacy-grid">
+      <div>
+        <p class="kicker">03 / PRIVACY</p>
+        <h2 class="section-title" data-i18n="landing.privacy.title">Файл не покидает браузер</h2>
+        <p class="section-lead" data-i18n="landing.privacy.text">ZIP распаковывается и считается в Web Worker на твоём устройстве. Мы не видим ни файл, ни статистику.</p>
+      </div>
+      <div class="privacy-list">
+        <div><span>01</span><p data-i18n="landing.privacy.point1">Нет бэкенда и базы данных</p></div>
+        <div><span>02</span><p data-i18n="landing.privacy.point2">Нет регистрации и email</p></div>
+        <div><span>03</span><p data-i18n="landing.privacy.point3">Имена в личках скрыты по умолчанию</p></div>
+        <div class="privacy-stamp">LOCAL<br>ONLY</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="section-head">
+      <p class="kicker">04 / FAQ</p>
+      <h2 class="section-title" data-i18n="landing.faq.title">Частые вопросы</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary data-i18n="landing.faq.q1">Это безопасно?</summary>
+        <p data-i18n="landing.faq.a1">Да. Всё работает локально в браузере. Файл не отправляется на сервер.</p>
+      </details>
+      <details>
+        <summary data-i18n="landing.faq.q2">Какие данные нужны?</summary>
+        <p data-i18n="landing.faq.a2">ZIP или JSON из TikTok. Полный отчёт лучше с историей просмотров.</p>
+      </details>
+      <details>
+        <summary data-i18n="landing.faq.q3">Почему 780k видео?</summary>
+        <p data-i18n="landing.faq.a3">Это записи истории, а не уникальные полные просмотры. Мы показываем и то, и другое.</p>
+      </details>
+      <details>
+        <summary data-i18n="landing.faq.q4">Можно добавить язык?</summary>
+        <p data-i18n="landing.faq.a4">Да, переводы лежат в locales.js. Pull request приветствуется.</p>
+      </details>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-top">
+      <a class="brand" href="#">SIGNAL<span>/WRAPPED</span></a>
+      <a class="btn btn-primary" href="#dropzone" data-i18n="landing.upload.button">Выбрать ZIP</a>
+    </div>
+    <div class="footer-bottom">
+      <p data-i18n="landing.footer.tagline">Open-source TikTok Wrapped. Сделано для GitHub Pages.</p>
+      <div class="footer-links">
+        <a href="https://github.com/Sqrilizz" target="_blank" rel="noreferrer" data-config-github data-i18n="landing.footer.github">Открыть на GitHub</a>
+        <a href="LICENSE" data-i18n="landing.footer.license">MIT License</a>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<section id="reportView" class="report-view" hidden>
+  <header class="hud report-hud">
+    <a class="brand" href="#" id="reportHome">SIGNAL<span>/<b id="reportYear">2026</b></span></a>
+    <div class="hud-meta">
+      <span id="reportChapter">00 / 12</span>
+      <span class="meta-long">PERSONAL DATA REPORT</span>
+    </div>
+    <div class="hud-actions">
+      <button class="hud-btn" id="namesBtn" type="button" aria-pressed="false">Имена: скрыть</button>
+      <select class="lang-select lang-select-small" aria-label="Language">
+        <option value="ru">RU</option>
+        <option value="en">EN</option>
+        <option value="et">ET</option>
+      </select>
+      <button class="hud-btn hud-icon" id="reportInfo" type="button" aria-label="Методика">i</button>
+      <button class="hud-btn hud-icon" id="reportClose" type="button" aria-label="Закрыть">×</button>
+    </div>
+  </header>
+  <div class="progress"><span id="reportProgress"></span></div>
+  <nav class="rail" id="reportRail" aria-label="Chapters"></nav>
+  <main class="deck" id="reportDeck"></main>
+</section>
+
+<section id="sharedView" class="shared-view" hidden>
+  <div class="shared-poster">
+    <div class="shared-top">
+      <p class="kicker" data-i18n="report.shared.badge">ПОДЕЛИЛИСЬ</p>
+      <select class="lang-select" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option><option value="et">ET</option></select>
+    </div>
+    <h1 id="sharedTitle">Чей-то TikTok в цифрах</h1>
+    <div id="sharedStats" class="shared-stats"></div>
+    <div class="shared-actions">
+      <button class="btn btn-primary" id="sharedCta" data-i18n="report.shared.cta">Сделать свой Wrapped</button>
+      <button class="link-btn" id="sharedBack" data-i18n="report.shared.back">На главную</button>
+    </div>
+  </div>
+</section>
+
+<div id="processing" class="processing" hidden>
+  <div class="processing-card">
+    <div class="processing-head">
+      <span id="processingFile"></span>
+      <button class="hud-btn" id="cancelBtn" type="button" data-i18n="landing.processing.cancel">Отменить</button>
+    </div>
+    <div class="processing-bar"><span id="processingBar"></span></div>
+    <p id="processingStage" class="processing-stage"></p>
+    <p class="fine" data-i18n="landing.upload.note">Нужна выгрузка с историей просмотров. JSON тоже подойдёт.</p>
+  </div>
+</div>
+
+<div id="notice" class="notice" hidden role="status">
+  <p id="noticeText"></p>
+  <button id="noticeClose" class="hud-btn hud-icon" type="button" aria-label="Закрыть">×</button>
+</div>
+
+<dialog id="methodDialog" aria-labelledby="methodTitle">
+  <div class="method">
+    <div class="method-head">
+      <h2 id="methodTitle" data-i18n="report.method.title">Методика</h2>
+      <button class="hud-btn hud-icon" type="button" data-close-method aria-label="Закрыть">×</button>
+    </div>
+    <div class="method-body" id="methodBody"></div>
+  </div>
+</dialog>
+
+<noscript><p class="noscript">Для работы нужен JavaScript.</p></noscript>
+
+<script src="config.js"></script>
+<script src="vendor/fflate.js"></script>
+<script src="locales.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
