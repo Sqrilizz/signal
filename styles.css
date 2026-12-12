@@ -2646,3 +2646,148 @@ dialog::backdrop {
     font-size: 0.46rem;
   }
 }
+
+.repeat-title {
+  max-width: 60ch;
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.repeat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.2rem;
+  margin-top: 1.2rem;
+}
+
+.repeat-actions .btn {
+  min-height: 40px;
+  padding: 0.6rem 0.9rem;
+  font-size: 0.62rem;
+}
+
+.repeat-actions .fine {
+  max-width: 52ch;
+  margin: 0;
+}
+
+.star-section {
+  position: relative;
+  overflow: hidden;
+  background: var(--acid);
+  color: var(--bg);
+}
+
+.star-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  gap: clamp(2rem, 6vw, 6rem);
+  align-items: center;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.star-section .kicker {
+  color: rgba(8, 8, 7, 0.55);
+}
+
+.star-section .kicker::before {
+  background: var(--bg);
+}
+
+.star-section .section-title {
+  max-width: 14ch;
+  color: var(--bg);
+}
+
+.star-section .section-lead {
+  max-width: 48ch;
+  color: rgba(8, 8, 7, 0.68);
+}
+
+.star-action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.btn-star {
+  min-height: 58px;
+  padding: 1rem 1.4rem;
+  font-size: 0.72rem;
+  border-color: var(--bg);
+  background: var(--bg);
+  color: var(--acid);
+}
+
+.btn-star:hover {
+  border-color: var(--bg);
+  background: transparent;
+  color: var(--bg);
+}
+
+.btn-star svg {
+  width: 20px;
+  height: 20px;
+}
+
+.star-note {
+  color: rgba(8, 8, 7, 0.58);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+}
+
+.star-watermark {
+  position: absolute;
+  right: -5%;
+  bottom: -28%;
+  width: 440px;
+  height: 440px;
+  color: rgba(8, 8, 7, 0.06);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+.star-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  width: max-content;
+  margin-top: 1.2rem;
+  padding-bottom: 0.15rem;
+  border-bottom: 1px solid var(--line-strong);
+  color: var(--acid);
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  text-decoration: none;
+}
+
+.star-link:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.star-link svg {
+  width: 14px;
+  height: 14px;
+}
+
+@media (max-width: 900px) {
+  .star-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .star-watermark {
+    right: -20%;
+    bottom: -35%;
+    width: 340px;
+    height: 340px;
+  }
+}

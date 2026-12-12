@@ -2,6 +2,7 @@
   const CONFIG = window.SIGNAL_CONFIG || {};
   const LOCALES = window.SIGNAL_LOCALES || {};
   const LOCALE_MAP = { ru: "ru-RU", en: "en-US", et: "et-EE" };
+  const metaCache = new Map();
   const state = {
     locale: "ru",
     report: null,
@@ -201,6 +202,9 @@
   function applyConfig() {
     const github = CONFIG.github || "https://github.com/Sqrilizz";
     $$("[data-config-github]").forEach((link) => {
+      link.href = github;
+    });
+    $$("[data-config-star]").forEach((link) => {
       link.href = github;
     });
   }
@@ -544,11 +548,18 @@
   function repeatsBody(report) {
     const top = report.watch.topRepeats[0];
     const name = top.author ? `@${esc(top.author)}` : `#${esc(top.id.slice(-6))}`;
+    const needsEnrich = report.watch.topRepeats.slice(0, 3).some((item) => !item.author && !item.title);
+    const enrich = needsEnrich
+      ? `<div class="repeat-actions reveal" style="--d:.2s"><button class="btn" type="button" id="rep-enrich">${T("report.repeats.enrich")}</button><span class="fine">${T("report.repeats.enrichNote")}</span></div>`
+      : "";
+    const title = top.title ? `<p class="repeat-title">${esc(top.title)}</p>` : "";
     return `<div class="slide-inner">
       <p class="kicker">${T("report.repeats.kicker")}</p>
       <h2 class="display h2 reveal"><span data-count="${top.count}">${formatNumber(top.count)}</span> × <span class="red">${name}</span>.</h2>
+      ${title}
       <p class="lead reveal" style="--d:.1s">${T("report.repeats.note")} <a class="rank-link" href="${esc(top.url)}" target="_blank" rel="noreferrer">${T("report.repeats.open")}</a></p>
       <div class="rank-list" id="rep-repeat-list"></div>
+      ${enrich}
     </div>`;
   }
 
@@ -660,6 +671,7 @@
         <button class="btn" type="button" id="rep-copy">${T("report.final.copy")}</button>
         <button class="link-btn" type="button" data-open-method>${T("report.final.method")}</button>
       </div>
+      <a class="star-link" href="https://github.com/Sqrilizz/signal" target="_blank" rel="noreferrer" data-config-star><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.9-4.8 4.7 1.2 6.6L12 17.6 6.1 20.8l1.2-6.6L2.5 9.5l6.6-.9z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>${T("report.final.star")}</span></a>
       <p class="fine">${T("report.final.note")}</p>
     </div>`;
   }
@@ -851,7 +863,7 @@
       link.target = "_blank";
       link.rel = "noreferrer";
       name.append(link);
-      nameWrap.append(name, make("span", "rank-title", `ID ${item.id}`));
+      nameWrap.append(name, make("span", "rank-title", item.title || `ID ${item.id}`));
       const bar = make("div", "rank-bar");
       const fill = make("span");
       fill.style.setProperty("--w", `${(item.count / max) * 100}%`);
@@ -925,7 +937,7 @@
       link.target = "_blank";
       link.rel = "noreferrer";
       name.append(link);
-      block.append(name, make("span", "", `ID ${item.id}`), make("b", "", `${formatNumber(item.count)} ×`));
+      block.append(name, make("span", "", item.title || `ID ${item.id}`), make("b", "", `${formatNumber(item.count)} ×`));
       fragment.append(block);
     });
     container.replaceChildren(fragment);
@@ -1012,6 +1024,10 @@
         openMethod();
         return;
       }
+      if (event.target.closest("#rep-enrich")) {
+        enrichTitles();
+        return;
+      }
       if (event.target.closest("#rep-download")) {
         downloadCard();
         return;
@@ -1046,6 +1062,62 @@
         event.preventDefault();
         goToSlide(state.slides.length - 1);
       }
+    });
+  }
+
+
+  async function fetchMeta(id) {
+    if (metaCache.has(id)) return metaCache.get(id);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 5000);
+    try {
+      const response = await fetch(`https://www.tikwm.com/api/?url=${encodeURIComponent(`https://www.tiktok.com/@_/video/${id}`)}`, { signal: controller.signal });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const payload = await response.json();
+      if (payload.code !== 0 || !payload.data) throw new Error(payload.msg || "No data");
+      const author = payload.data.author ? payload.data.author.nickname || payload.data.author.unique_id || "" : "";
+      const meta = { author, title: payload.data.title || "" };
+      metaCache.set(id, meta);
+      return meta;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  async function enrichTitles() {
+    if (!state.report) return;
+    const button = document.getElementById("rep-enrich");
+    if (button) {
+      button.disabled = true;
+      button.textContent = T("report.repeats.enriching");
+    }
+    const items = state.report.watch.topRepeats.slice(0, 3);
+    let loaded = 0;
+    for (const item of items) {
+      try {
+        const meta = await fetchMeta(item.id);
+        if (meta.author) item.author = meta.author;
+        if (meta.title) item.title = meta.title;
+        loaded += 1;
+      } catch (error) {
+        if (error.name !== "AbortError") console.error(error);
+      }
+      await new Promise((resolve) => setTimeout(resolve, 250));
+    }
+    if (!loaded) {
+      showNotice(T("report.repeats.enrichFail"));
+      if (button) {
+        button.disabled = false;
+        button.textContent = T("report.repeats.enrich");
+      }
+      return;
+    }
+    const active = state.activeIndex;
+    renderReportContent(state.report);
+    requestAnimationFrame(() => {
+      state.activeIndex = active;
+      goToSlide(active, "auto");
+      updateReportChrome();
     });
   }
 

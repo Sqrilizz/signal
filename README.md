@@ -14,6 +14,7 @@ No backend. No database. No file upload. The ZIP never leaves the browser.
 - Estimates active watch time from intervals between watch-history records.
 - Masks chat names and comment mentions by default.
 - Exports a PNG card and creates a short share link with compressed summary stats.
+- Offers an optional "Load titles" action for the top-3 repeated videos. It sends only those public video IDs to `tikwm.com`; the export and stats stay local.
 - Ships with Russian, English and Estonian UI.
 
 ## Run locally
@@ -69,6 +70,7 @@ The report also shows a lower bound (60-second cap) and an upper bound (300-seco
 - No network request contains the export, the stats or chat names.
 - The generated report keeps message names and comment mentions masked by default.
 - The share link contains only aggregate numbers: total records, unique videos, repeats, hours, messages, searches, top repeat count and a few hashtags. It does not contain message text, names, email, phone, IP or ad identifiers.
+- Title enrichment is opt-in. When a user presses "Load titles", the browser sends the top-3 public video IDs to `tikwm.com`. Nothing else leaves the browser. If you want a strict zero-network build, hide or remove the enrichment button.
 - The PNG card is generated locally with Canvas.
 
 If you fork this and add a backend, update the landing copy. The current promise is client-side only.

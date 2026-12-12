@@ -274,6 +274,7 @@
         id,
         count,
         author: authorMap[id] || "",
+        title: "",
         url: videoUrl(id)
       }));
 
@@ -289,6 +290,7 @@
         id,
         count,
         author: authorMap[id] || "",
+        title: "",
         url: videoUrl(id)
       }));
 
